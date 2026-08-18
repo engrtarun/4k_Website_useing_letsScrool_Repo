@@ -4,7 +4,8 @@ document.addEventListener("DOMContentLoaded", () => {
     cta: { label: 'Connect', href: '#finale' },
     hint: 'scroll to explore',
     diveScroll: 1.5,
-    connScroll: 0, // Walkthrough has no connectors, so we don't need connector scroll distance
+    connScroll: 0, 
+    crossfade: 0.25,
     sections: [
       {
         id: 'scene1', label: 'Intro',
@@ -52,6 +53,15 @@ document.addEventListener("DOMContentLoaded", () => {
         tags: ['MongoDB', 'PostgreSQL', 'Prisma'],
       },
       {
+        id: 'scene5_spacer', label: 'Growth',
+        clip: 'assets/videos/scene5.mp4', // Holds scene 5 video
+        accent: '#00ffcc',
+        eyebrow: 'Evolution',
+        title: 'Growing Roots.',
+        body: 'Scaling infrastructure from the ground up.',
+        tags: ['Scaling', 'Performance'],
+      },
+      {
         id: 'scene6', label: 'DevOps',
         clip: 'assets/videos/scene6.mp4',
         accent: '#f97316',
@@ -73,52 +83,54 @@ document.addEventListener("DOMContentLoaded", () => {
         id: 'scene8', label: 'Security',
         clip: 'assets/videos/scene8.mp4',
         accent: '#ef4444',
-        eyebrow: 'Reliability',
-        title: 'Secure by Design.',
-        body: 'OWASP Top 10 for LLMs, Guardrails, Trivy, Snyk.',
-        tags: ['Security', 'Testing', 'Playwright'],
+        eyebrow: 'Protection',
+        title: 'OAuth & JWT.',
+        body: 'Enterprise-grade authentication and route protection.',
+        tags: ['Auth.js', 'NextAuth', 'JWT'],
       },
       {
-        id: 'scene9', label: 'Roles',
+        id: 'scene9', label: 'AI Roles',
         clip: 'assets/videos/scene9.mp4',
-        accent: '#6366f1',
-        eyebrow: 'Focus',
-        title: 'AI Orchestrator.',
-        body: 'Directing LLM agents, Prompt Versioning, A/B Testing.',
-        tags: ['Orchestration', 'LLMOps', 'Prompt Engineering'],
-      },
-      {
-        id: 'scene10', label: 'Product',
-        clip: 'assets/videos/scene10.mp4',
         accent: '#8b5cf6',
-        eyebrow: 'End-to-End',
-        title: 'Product Engineer.',
-        body: 'Deep system understanding and ownership.',
-        tags: ['Product', 'Ownership', 'Architecture'],
-      },
-      {
-        id: 'scene11', label: '3D Stack',
-        clip: 'assets/videos/scene11.mp4',
-        accent: '#ec4899',
-        eyebrow: 'Visuals',
-        title: 'Three.js & Spline.',
-        body: 'Creating immersive 3D experiences.',
-        tags: ['Three.js', 'Framer Motion', 'Spline'],
-      },
-      {
-        id: 'finale', label: 'Contact',
-        clip: 'assets/videos/scene12.mp4',
-        accent: '#00ffcc',
-        eyebrow: 'Get in Touch',
-        title: 'Let’s Build the Future.',
-        body: 'Available for orchestration and full-stack roles.',
-        tags: [],
-        cta: { 
-          primary: { label: 'GitHub', href: 'https://github.com/Tarun' },
-          secondary: { label: 'LinkedIn', href: '#' } 
-        },
-      },
+        eyebrow: 'Specialization',
+        title: 'Prompt Engineering.',
+        body: 'Orchestrating multi-agent systems for complex workflows.',
+        tags: ['Agents', 'Automation', 'Workflows'],
+      }
     ],
-    connectors: [] // Walkthrough architecture crossfades dive clips directly
+    connectors: [] 
+  });
+
+  // Custom Scroll Logic for the Growing Tree
+  const treeSvg = document.getElementById('magic-tree');
+  
+  window.addEventListener('scroll', () => {
+    // diveScroll is 1.5vh per section. 
+    // Scene 5 (index 4) starts at 4 * 1.5 = 6.0vh.
+    // The spacer (index 5) starts at 5 * 1.5 = 7.5vh and ends at 6 * 1.5 = 9.0vh.
+    // We want the tree to grow between 7.5vh and 9.0vh.
+    
+    const scrollY = window.scrollY;
+    const vh = window.innerHeight;
+    
+    const treeStart = 7.5 * vh;
+    const treeEnd = 9.0 * vh;
+    
+    if (scrollY < treeStart) {
+      treeSvg.style.transform = 'scale(0)';
+      treeSvg.style.opacity = '0';
+    } else if (scrollY > treeEnd) {
+      treeSvg.style.transform = 'scale(1)';
+      treeSvg.style.opacity = '1';
+    } else {
+      // Calculate progress between 0 and 1
+      const progress = (scrollY - treeStart) / (treeEnd - treeStart);
+      
+      // Easing for smoother growth
+      const easeProgress = progress * progress * (3 - 2 * progress);
+      
+      treeSvg.style.transform = `scale(${easeProgress})`;
+      treeSvg.style.opacity = easeProgress;
+    }
   });
 });
