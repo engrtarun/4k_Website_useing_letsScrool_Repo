@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   mountLetsScroll(document.getElementById('world'), {
     brand: { name: 'Tarun', href: '#top' },
-    cta: { label: 'Connect', href: '#finale' },
+    cta: { label: 'Hire Me', href: '#finale' },
     hint: 'scroll to explore',
     diveScroll: 1.5,
     connScroll: 0, 
@@ -53,15 +53,6 @@ document.addEventListener("DOMContentLoaded", () => {
         tags: ['MongoDB', 'PostgreSQL', 'Prisma'],
       },
       {
-        id: 'scene5_spacer', label: 'Growth',
-        clip: 'assets/videos/scene5.mp4', // Holds scene 5 video
-        accent: '#00ffcc',
-        eyebrow: 'Evolution',
-        title: 'Growing Roots.',
-        body: 'Scaling infrastructure from the ground up.',
-        tags: ['Scaling', 'Performance'],
-      },
-      {
         id: 'scene6', label: 'DevOps',
         clip: 'assets/videos/scene6.mp4',
         accent: '#f97316',
@@ -96,41 +87,45 @@ document.addEventListener("DOMContentLoaded", () => {
         title: 'Prompt Engineering.',
         body: 'Orchestrating multi-agent systems for complex workflows.',
         tags: ['Agents', 'Automation', 'Workflows'],
+      },
+      {
+        id: 'finale', label: 'Contact',
+        still: 'assets/videos/seen1_img.png', // Fallback static image
+        accent: '#ffffff',
+        eyebrow: 'Open for Opportunities',
+        title: 'Let\'s Build the Future.',
+        body: 'I am a passionate AI Agent Orchestrator & Full-Stack Developer dedicated to building highly scalable, intelligent, and visually stunning web applications. Let\'s collaborate to turn visionary ideas into reality.',
+        tags: ['Hire Me', 'Innovate', 'Scale'],
       }
     ],
     connectors: [] 
   });
 
-  // Custom Scroll Logic for the Growing Tree
-  const treeSvg = document.getElementById('magic-tree');
-  
-  window.addEventListener('scroll', () => {
-    // diveScroll is 1.5vh per section. 
-    // Scene 5 (index 4) starts at 4 * 1.5 = 6.0vh.
-    // The spacer (index 5) starts at 5 * 1.5 = 7.5vh and ends at 6 * 1.5 = 9.0vh.
-    // We want the tree to grow between 7.5vh and 9.0vh.
-    
-    const scrollY = window.scrollY;
-    const vh = window.innerHeight;
-    
-    const treeStart = 7.5 * vh;
-    const treeEnd = 9.0 * vh;
-    
-    if (scrollY < treeStart) {
-      treeSvg.style.transform = 'scale(0)';
-      treeSvg.style.opacity = '0';
-    } else if (scrollY > treeEnd) {
-      treeSvg.style.transform = 'scale(1)';
-      treeSvg.style.opacity = '1';
-    } else {
-      // Calculate progress between 0 and 1
-      const progress = (scrollY - treeStart) / (treeEnd - treeStart);
+  // Inject clickable social links into the Finale section safely
+  setTimeout(() => {
+    const copies = document.querySelectorAll('.sw-copy');
+    if (copies.length >= 10) {
+      const finaleCopy = copies[9]; // 10th section
       
-      // Easing for smoother growth
-      const easeProgress = progress * progress * (3 - 2 * progress);
+      const linksContainer = document.createElement('div');
+      linksContainer.style.marginTop = '2rem';
+      linksContainer.style.display = 'flex';
+      linksContainer.style.flexDirection = 'column';
+      linksContainer.style.gap = '1rem';
       
-      treeSvg.style.transform = `scale(${easeProgress})`;
-      treeSvg.style.opacity = easeProgress;
+      const createLink = (name, url) => {
+        return `<a href="${url}" target="_blank" style="color: #fff; text-decoration: none; font-family: var(--sw-font-body); font-size: 1rem; opacity: 0.8; transition: opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">↗ ${name}</a>`;
+      };
+
+      linksContainer.innerHTML = `
+        ${createLink('Email: engr.tarundilwal@gmail.com', 'mailto:engr.tarundilwal@gmail.com')}
+        ${createLink('LinkedIn: engrtarundilwal', 'https://www.linkedin.com/company/engrtarundilwal/')}
+        ${createLink('X (Twitter): @engrtarundilwal', 'https://twitter.com/engrtarundilwal')}
+        ${createLink('Instagram: @engrtarundilwal', 'https://instagram.com/engrtarundilwal')}
+        ${createLink('WhatsApp Channel', 'https://whatsapp.com/channel/0029VbDV0Yw1Hspuztrj1Q3i')}
+      `;
+      
+      finaleCopy.appendChild(linksContainer);
     }
-  });
+  }, 100);
 });
